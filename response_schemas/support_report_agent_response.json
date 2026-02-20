@@ -1,0 +1,62 @@
+{
+  "agent_name": "Support Report Agent",
+  "agent_id": "6998422a901471fdd3946c53",
+  "description": "Fetches customer support ticket data from HubSpot, compiles key metrics (open, resolved, by priority/category), formats a structured daily summary, and posts it to the configured Slack channel",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "total_open_tickets": "number",
+    "resolved_today": "number",
+    "high_priority_count": "number",
+    "avg_resolution_time": "string",
+    "tickets_by_priority": {
+      "high": "number",
+      "medium": "number",
+      "low": "number"
+    },
+    "tickets_by_status": {
+      "open": "number",
+      "in_progress": "number",
+      "resolved": "number",
+      "closed": "number"
+    },
+    "tickets_by_category": [
+      {
+        "category": "string",
+        "count": "number"
+      }
+    ],
+    "report_summary": "string",
+    "slack_delivery_status": "string",
+    "slack_channel": "string"
+  },
+  "example_response": {
+    "report_date": "Date of the report in YYYY-MM-DD format",
+    "total_open_tickets": 0,
+    "resolved_today": 0,
+    "high_priority_count": 0,
+    "avg_resolution_time": "Average resolution time",
+    "tickets_by_priority": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "tickets_by_status": {
+      "open": 0,
+      "in_progress": 0,
+      "resolved": 0,
+      "closed": 0
+    },
+    "tickets_by_category": [
+      {
+        "category": "sample string",
+        "count": 0
+      }
+    ],
+    "report_summary": "Formatted text summary of the report",
+    "slack_delivery_status": "Status of Slack delivery: sent, failed, or pending",
+    "slack_channel": "Slack channel the report was sent to"
+  }
+}
